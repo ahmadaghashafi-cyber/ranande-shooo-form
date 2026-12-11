@@ -43,25 +43,42 @@
     }
     .pkg-shine {
       position: absolute;
-      top: 0;
-      left: -75%;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-      transform: skewX(-20deg);
-      animation: shinePkg 4s ease-in-out infinite;
+      top: -20%;
+      left: -80%;
+      width: 42%;
+      height: 140%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 248, 214, 0.24) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(22deg);
+      animation: shinePkg 4.2s ease-in-out infinite;
       pointer-events: none;
+      will-change: left;
     }
     @keyframes floatPkg {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-5px); }
     }
     @keyframes shinePkg {
-      0%, 70% { left: -75%; }
-      100% { left: 130%; }
+      0%, 68% { left: -80%; }
+      100% { left: 135%; }
+    }
+    @media (max-width: 768px) {
+      .pkg-shine {
+        width: 50%;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 250, 224, 0.3) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+      }
     }
     .welcome-box {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid #334155;
       border-radius: 12px;
       padding: 14px;
@@ -80,8 +97,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 13px;
@@ -89,19 +106,20 @@
     }
     .welcome-text {
       margin: 0;
-      font-size: 13.5px;
-      color: #cbd5e1;
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.75;
     }
     details.syllabus-box {
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.8);
       border: 1px solid #334155;
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 15px;
     }
     details.syllabus-box summary {
       cursor: pointer;
       font-weight: bold;
-      font-size: 13.5px;
+      font-size: 16px;
       color: #38bdf8;
     }
     .syllabus-images {
@@ -124,7 +142,7 @@
     }
     .field label {
       font-size: 13.5px;
-      color: #e2e8f0;
+      color: #f1f5f9;
       font-weight: bold;
     }
     .field input,
@@ -178,7 +196,7 @@
       padding: 12px;
       font-size: 12.5px;
       white-space: pre-line;
-      color: #cbd5e1;
+      color: #e2e8f0;
       line-height: 1.7;
     }
     .status {
@@ -216,7 +234,7 @@
     </div>
 
     <details class="syllabus-box">
-      <summary>📋 مشاهده فهرست کامل پکیج جادوی گواهینامه (بخش اول و دوم)</summary>
+      <summary>📋 مشاهده فهرست پکیج</summary>
       <div class="syllabus-images">
         <img src="syllabus-1.jpg" alt="فهرست کامل پکیج جادوی گواهینامه - بخش اول" />
         <img src="syllabus-2.jpg" alt="فهرست کامل پکیج جادوی گواهینامه - بخش دوم" />
@@ -247,6 +265,11 @@
     </div>
 
     <div class="field">
+      <label for="exam_date">تاریخ آزمون</label>
+      <input id="exam_date" type="text" placeholder="مثلاً: 1405/07/08 یا نمی‌دانم هنوز مشخص نیست" />
+    </div>
+
+    <div class="field">
       <label for="challenge">بزرگ‌ترین چالش یا استرس شما در آزمون شهر چیست؟</label>
       <input id="challenge" type="text" placeholder="مثلاً: پارک دوبل یا استرس کنار افسر" />
     </div>
@@ -254,7 +277,7 @@
     <div class="field">
       <label for="discount_code">کد تخفیف</label>
       <div class="discount-row">
-        <input id="discount_code" type="text" placeholder="اگر کد تخفیف دارید اینجا وارد کنید تا تخفیف روی مبلغ شما اعمال شود." />
+        <input id="discount_code" type="text" placeholder="اگر کد تخفیف دارید اینجا وارد کنید" />
         <button type="button" class="btn-apply" onclick="applyDiscount()">اعمال کد</button>
       </div>
       <div id="discount_msg" class="status"></div>
@@ -285,6 +308,7 @@
       const phone = document.getElementById("phone").value.trim();
       const status = document.getElementById("exam_status").value;
       const city = document.getElementById("city").value.trim();
+      const examDate = document.getElementById("exam_date").value.trim();
       const challenge = document.getElementById("challenge").value.trim();
       const box = document.getElementById("payment_info");
 
@@ -295,6 +319,7 @@
         "تماس/تلگرام: " + (phone || "-") + "\n" +
         "وضعیت: " + status + "\n" +
         "شهر/محل آزمون: " + (city || "-") + "\n" +
+        "تاریخ آزمون: " + (examDate || "-") + "\n" +
         "چالش اصلی: " + (challenge || "-") + "\n" +
         "وضعیت کد تخفیف: " + (discountApplied ? "اعمال‌شده (SHAHR880)" : "بدون کد تخفیف اعمال‌شده") + "\n\n" +
         "پس از واریز، رسید را به آیدی @ranande_shooo در تلگرام ارسال کنید.";
