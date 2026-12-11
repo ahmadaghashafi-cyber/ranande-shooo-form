@@ -17,7 +17,7 @@
       line-height: 1.7;
     }
     .box {
-      max-width: 540px;
+      max-width: 560px;
       width: 100%;
       margin: 0 auto;
       background: #111827;
@@ -49,14 +49,13 @@
       height: 140%;
       background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 248, 214, 0.24) 50%,
-        rgba(255, 255, 255, 0) 100%
+        transparent 0%,
+        rgba(255, 255, 255, 0.2) 50%,
+        transparent 100%
       );
       transform: rotate(22deg);
       animation: shinePkg 4.2s ease-in-out infinite;
       pointer-events: none;
-      will-change: left;
     }
     @keyframes floatPkg {
       0%, 100% { transform: translateY(0px); }
@@ -68,13 +67,8 @@
     }
     @media (max-width: 768px) {
       .pkg-shine {
-        width: 50%;
-        background: linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0) 0%,
-          rgba(255, 250, 224, 0.3) 50%,
-          rgba(255, 255, 255, 0) 100%
-        );
+        display: none !important;
+        animation: none !important;
       }
     }
     .welcome-box {
@@ -112,18 +106,30 @@
     }
     details.syllabus-box {
       background: rgba(15, 23, 42, 0.8);
-      border: 1px solid #334155;
+      border: 1px solid #16a34a;
       border-radius: 12px;
-      padding: 13px 15px;
+      padding: 0;
+      overflow: hidden;
     }
     details.syllabus-box summary {
+      list-style: none;
       cursor: pointer;
       font-weight: bold;
       font-size: 16px;
-      color: #38bdf8;
+      color: #ffffff;
+      background: #16a34a;
+      padding: 13px 16px;
+      display: block;
     }
-    .syllabus-images {
-      margin-top: 12px;
+    details.syllabus-box summary::-webkit-details-marker {
+      display: none;
+    }
+    details.syllabus-box[open] summary {
+      border-bottom: 1px solid #15803d;
+    }
+    details.syllabus-box .syllabus-images {
+      padding: 12px 14px 14px;
+      margin-top: 0;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -155,6 +161,22 @@
       color: #f8fafc;
       font-size: 14px;
       font-family: Tahoma, Arial, sans-serif;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field input.filled-green,
+    .field select.filled-green {
+      outline: none;
+      border-color: #22c55e;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22);
+    }
+    .exam-date-alert {
+      display: none;
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #f87171;
+      line-height: 1.65;
     }
     .discount-row {
       display: flex;
@@ -164,15 +186,46 @@
     .discount-row input {
       flex: 1;
       min-width: 0;
+      text-transform: uppercase;
+      font-family: Consolas, monospace;
+      letter-spacing: 0.6px;
+    }
+    .discount-helper {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .below-apply-price {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: bold;
+      padding-top: 2px;
+    }
+    .below-old-price {
+      color: #f8fafc;
+    }
+    .below-old-price.struck {
+      color: #94a3b8;
+      text-decoration: line-through;
+      font-weight: normal;
+      font-size: 13px;
+    }
+    .below-discounted-price {
+      display: none;
+      color: #4ade80;
+      font-size: 16px;
     }
     .btn-apply {
-      padding: 0 16px;
+      padding: 0 18px;
       border: none;
       border-radius: 10px;
       background: #0284c7;
       color: #ffffff;
       font-weight: bold;
-      font-size: 13.5px;
+      font-size: 14px;
       cursor: pointer;
       white-space: nowrap;
       font-family: Tahoma, Arial, sans-serif;
@@ -189,20 +242,201 @@
       cursor: pointer;
       font-family: Tahoma, Arial, sans-serif;
     }
-    .card-box {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 12.5px;
-      white-space: pre-line;
-      color: #e2e8f0;
-      line-height: 1.7;
-    }
     .status {
       font-size: 12.5px;
       color: #4ade80;
       min-height: 18px;
+    }
+    .payment-panel {
+      background: #07261a;
+      border: 1px solid #15803d;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .price-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .price-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .price-label {
+      font-weight: bold;
+      font-size: 15px;
+      color: #f8fafc;
+    }
+    .price-current {
+      font-weight: bold;
+      font-size: 18px;
+      color: #4ade80;
+    }
+    .price-old {
+      font-size: 13.5px;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+    .badge-no-discount {
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+    }
+    .badge-discount-active {
+      background: #14532d;
+      color: #86efac;
+      font-size: 12.5px;
+      font-weight: bold;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid #22c55e;
+    }
+    .price-note {
+      margin: 0;
+      font-size: 13px;
+      color: #facc15;
+      line-height: 1.7;
+    }
+    .account-holder {
+      font-size: 13.5px;
+      font-weight: bold;
+      color: #f8fafc;
+    }
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-row {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .card-row:hover {
+      border-color: #22c55e;
+      background: #131c31;
+    }
+    .bank-name {
+      color: #22c55e;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .card-right-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-number {
+      font-family: Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: bold;
+      color: #f8fafc;
+      letter-spacing: 0.3px;
+    }
+    .copied-tag {
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: none;
+    }
+    .copied-tag.show {
+      display: inline-block;
+    }
+    .copy-hint-below-cards {
+      font-size: 12.5px;
+      color: #86efac;
+      line-height: 1.6;
+      padding-top: 2px;
+    }
+    .guide-box {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.8;
+    }
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .btn-admin {
+      flex: 1;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: bold;
+      font-size: 14.5px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    .btn-copy-form {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      background: #1e293b;
+      color: #f8fafc;
+      font-weight: bold;
+      font-size: 14.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    .summary-card-box {
+      background: #121a2d;
+      border: 1px solid #26334d;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.9;
+      white-space: pre-line;
+    }
+    .cards-ready-note {
+      font-size: 13px;
+      color: #4ade80;
+      line-height: 1.6;
+      padding-top: 2px;
+    }
+    @media (max-width: 520px) {
+      .actions-row {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
@@ -229,7 +463,7 @@
         </span>
       </div>
       <p class="welcome-text">
-        هنرجوی گرامی، خیلی خوشحالیم که همراه ما هستید. لطفاً ابتدا اطلاعات فرم زیر را با دقت تکمیل کنید و سپس روی دکمه <strong>«درخواست شماره کارت»</strong> بزنید تا اطلاعات واریز برای شما نمایش داده شود.
+        هنرجوی گرامی، خیلی خوشحالیم که همراه ما هستید. لطفاً ابتدا اطلاعات فرم زیر را با دقت تکمیل کنید و سپس روی دکمه <strong>«ثبت نام سریع»</strong> بزنید تا اطلاعات واریز برای شما نمایش داده شود.
       </p>
     </div>
 
@@ -243,86 +477,287 @@
 
     <div class="field">
       <label for="full_name">نام و نام خانوادگی</label>
-      <input id="full_name" type="text" placeholder="مثلاً: سارا محمدی" />
+      <input id="full_name" class="track-green" type="text" placeholder="مثلاً: سارا محمدی" />
     </div>
 
     <div class="field">
       <label for="phone">شماره تماس / تلگرام</label>
-      <input id="phone" type="tel" placeholder="مثلاً: 09120000000" />
+      <input id="phone" class="track-green" type="tel" placeholder="مثلاً: 09120000000" />
     </div>
 
     <div class="field">
       <label for="exam_status">وضعیت آزمون شهر</label>
-      <select id="exam_status">
+      <select id="exam_status" class="track-green">
         <option value="بار اول">بار اول</option>
-        <option value="تجربه رد شدن داشتم">تجربه رد شدن داشتم</option>
+        <option value="هنوز آموزشگاه ثبت نام نکردم">هنوز آموزشگاه ثبت نام نکردم</option>
+        <option value="تجربه یک بار رد شدن داشتم">تجربه یک بار رد شدن داشتم</option>
+        <option value="چندبار رد شده ام و میخواهم پرونده رو ببندم">چندبار رد شده ام و میخواهم پرونده رو ببندم</option>
       </select>
     </div>
 
     <div class="field">
-      <label for="city">شهر و محل آزمون افسر</label>
-      <input id="city" type="text" placeholder="مثلاً: تهران" />
+      <label for="city">محل آزمون شهر</label>
+      <input id="city" class="track-green" type="text" placeholder="مثلاً: تهران، کرج، اصفهان، شیراز یا مشهد" />
     </div>
 
     <div class="field">
       <label for="exam_date">تاریخ آزمون</label>
-      <input id="exam_date" type="text" placeholder="مثلاً: 1405/07/08 یا نمی‌دانم هنوز مشخص نیست" />
+      <input id="exam_date" class="track-green" type="text" placeholder="مثلاً: 1405/07/08 یا نمی‌دانم هنوز مشخص نیست" />
+      <div id="exam_date_alert" class="exam-date-alert">
+        حتماً بلافاصله بعد از مشخص شدن تاریخ آزمون، آن را به پشتیبانی اعلام کنید تا هماهنگی‌های لازم انجام شود.
+      </div>
     </div>
 
     <div class="field">
       <label for="challenge">بزرگ‌ترین چالش یا استرس شما در آزمون شهر چیست؟</label>
-      <input id="challenge" type="text" placeholder="مثلاً: پارک دوبل یا استرس کنار افسر" />
+      <input id="challenge" class="track-green" type="text" placeholder="مثلاً: پارک دوبل یا استرس کنار افسر" />
     </div>
 
     <div class="field">
       <label for="discount_code">کد تخفیف</label>
       <div class="discount-row">
-        <input id="discount_code" type="text" placeholder="اگر کد تخفیف دارید اینجا وارد کنید" />
+        <input id="discount_code" class="track-green" type="text" dir="ltr" lang="en" autocapitalize="characters" spellcheck="false" />
         <button type="button" class="btn-apply" onclick="applyDiscount()">اعمال کد</button>
       </div>
+      <div class="below-apply-price">
+        <span id="below_old_price" class="below-old-price">۱,۹۰۰,۰۰۰ تومان</span>
+        <span id="below_discounted_price" class="below-discounted-price">۸۸۰,۰۰۰ تومان</span>
+      </div>
+      <div class="discount-helper">اگر کد تخفیف دارید اینجا وارد کنید تا تخفیف روی مبلغ شما اعمال شود.</div>
       <div id="discount_msg" class="status"></div>
     </div>
 
-    <button type="button" class="btn-submit" onclick="showPaymentInfo()">درخواست شماره کارت</button>
+    <button type="button" class="btn-submit" onclick="showPaymentInfo()">ثبت نام سریع</button>
 
-    <div id="payment_info" class="card-box" style="display:none;"></div>
+    <div id="payment_panel" class="payment-panel" style="display:none;">
+      <div class="price-header">
+        <span class="price-label">مبلغ قابل پرداخت:</span>
+        <div class="price-right">
+          <span id="price_badge" class="badge-no-discount">بدون تخفیف</span>
+          <span id="old_price_text" class="price-old" style="display:none;">۱,۹۰۰,۰۰۰ تومان</span>
+          <span id="current_price_text" class="price-current">۱,۹۰۰,۰۰۰ تومان</span>
+        </div>
+      </div>
+
+      <p id="price_note" class="price-note">
+        این مبلغ بدون تخفیف محاسبه شده است؛ اگر کد تخفیف دارید، در باکس کد تخفیف وارد کنید و «اعمال کد» را بزنید تا از تخفیف استفاده کنید.
+      </p>
+
+      <div class="account-holder">صاحب حساب: احمد آقاشفیع</div>
+
+      <div class="cards-list">
+        <div class="card-row" onclick="copyCard('6219-8619-9325-5115', 'copy_blu')">
+          <span class="bank-name">بلو بانک</span>
+          <span class="card-right-group">
+            <span id="copy_blu" class="copied-tag">کپی شد</span>
+            <span class="card-number" dir="ltr">6219-8619-9325-5115</span>
+          </span>
+        </div>
+
+        <div class="card-row" onclick="copyCard('5022-2910-8010-4639', 'copy_pasargad')">
+          <span class="bank-name">بانک پاسارگاد</span>
+          <span class="card-right-group">
+            <span id="copy_pasargad" class="copied-tag">کپی شد</span>
+            <span class="card-number" dir="ltr">5022-2910-8010-4639</span>
+          </span>
+        </div>
+
+        <div class="card-row" onclick="copyCard('6104-3375-9175-2041', 'copy_mellat')">
+          <span class="bank-name">بانک ملت</span>
+          <span class="card-right-group">
+            <span id="copy_mellat" class="copied-tag">کپی شد</span>
+            <span class="card-number" dir="ltr">6104-3375-9175-2041</span>
+          </span>
+        </div>
+
+        <div class="copy-hint-below-cards">برای سهولت شما، روی شماره کارت بزنید تا کپی شود.</div>
+      </div>
+
+      <div class="guide-box">
+        لطفاً پس از واریز مبلغ، <strong>فیش واریزی</strong> و <strong>متن فرم تکمیل‌شده</strong> را برای ادمین ارسال کنید؛ برای راحتی شما، با زدن دکمه <strong>«کپی متن فرم»</strong> متن آماده کپی می‌شود و با دکمه <strong>«ارسال به ادمین»</strong> مستقیم وارد گفت‌وگو خواهید شد.
+      </div>
+
+      <div class="actions-row">
+        <a class="btn-admin" href="https://t.me/ranande_shooo" target="_blank" rel="noopener noreferrer">ارسال به ادمین</a>
+        <button type="button" class="btn-copy-form" onclick="copyFormText()">
+          <span>کپی متن فرم</span>
+          <span id="copy_form_tag" class="copied-tag">کپی شد</span>
+        </button>
+      </div>
+
+      <div id="summary_card_box" class="summary-card-box"></div>
+    </div>
+
+    <div id="cards_ready_note" class="cards-ready-note" style="display:none;">
+      شماره‌های کارت نمایش داده شد؛ روی کارت موردنظر بزنید تا کپی شود.
+    </div>
   </div>
 
   <script>
     let discountApplied = false;
 
-    function applyDiscount() {
-      const code = document.getElementById("discount_code").value.trim().toUpperCase();
-      const msg = document.getElementById("discount_msg");
-      if (code === "SHAHR880") {
-        discountApplied = true;
-        msg.textContent = "کد تخفیف SHAHR880 با موفقیت اعمال شد.";
+    document.querySelectorAll(".track-green").forEach((el) => {
+      const updateGreenState = () => {
+        if (el.value && el.value.trim() !== "") {
+          el.classList.add("filled-green");
+        } else {
+          el.classList.remove("filled-green");
+        }
+      };
+      el.addEventListener("input", updateGreenState);
+      el.addEventListener("change", updateGreenState);
+      updateGreenState();
+    });
+
+    const discountInput = document.getElementById("discount_code");
+    discountInput.addEventListener("input", () => {
+      const cleaned = discountInput.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+      if (discountInput.value !== cleaned) {
+        discountInput.value = cleaned;
+      }
+    });
+
+    const examDateInput = document.getElementById("exam_date");
+    const examDateAlert = document.getElementById("exam_date_alert");
+
+    function checkExamDateAlert() {
+      const val = examDateInput.value.trim().replace(/\s+/g, " ");
+      const normalized = val.replace(/ي/g, "ی").replace(/ك/g, "ک");
+      if (
+        normalized.includes("نمیدانم") ||
+        normalized.includes("نمی دانم") ||
+        normalized.includes("نمی‌دانم") ||
+        normalized.includes("مشخص نیست") ||
+        normalized.includes("معلوم نیست")
+      ) {
+        examDateAlert.style.display = "block";
       } else {
-        discountApplied = false;
-        msg.textContent = "کد واردشده معتبر نیست؛ در صورت داشتن کد صحیح آن را بررسی کنید.";
+        examDateAlert.style.display = "none";
       }
     }
 
-    function showPaymentInfo() {
+    examDateInput.addEventListener("input", checkExamDateAlert);
+    examDateInput.addEventListener("change", checkExamDateAlert);
+
+    function buildFormSummaryText() {
       const name = document.getElementById("full_name").value.trim();
       const phone = document.getElementById("phone").value.trim();
       const status = document.getElementById("exam_status").value;
       const city = document.getElementById("city").value.trim();
       const examDate = document.getElementById("exam_date").value.trim();
       const challenge = document.getElementById("challenge").value.trim();
-      const box = document.getElementById("payment_info");
 
-      box.style.display = "block";
-      box.textContent =
-        "اطلاعات ثبت‌شده شما:\n" +
-        "نام: " + (name || "-") + "\n" +
-        "تماس/تلگرام: " + (phone || "-") + "\n" +
-        "وضعیت: " + status + "\n" +
-        "شهر/محل آزمون: " + (city || "-") + "\n" +
-        "تاریخ آزمون: " + (examDate || "-") + "\n" +
-        "چالش اصلی: " + (challenge || "-") + "\n" +
-        "وضعیت کد تخفیف: " + (discountApplied ? "اعمال‌شده (SHAHR880)" : "بدون کد تخفیف اعمال‌شده") + "\n\n" +
-        "پس از واریز، رسید را به آیدی @ranande_shooo در تلگرام ارسال کنید.";
+      const discountLine = discountApplied
+        ? "کد تخفیف: SHAHR880 (54% تخفیف)"
+        : "کد تخفیف: ندارد";
+
+      const amountLine = discountApplied
+        ? "مبلغ واریزی: ۸۸۰,۰۰۰ تومان"
+        : "مبلغ واریزی: ۱,۹۰۰,۰۰۰ تومان";
+
+      return (
+        "فرم ثبت‌نام پکیج ویدیویی ۱۳ جلسه‌ای آزمون شهر (جادوی گواهینامه)\n" +
+        "• نام و نام خانوادگی: " + (name || "-") + "\n" +
+        "• شماره تماس: " + (phone || "-") + "\n" +
+        "• وضعیت آزمون: " + status + "\n" +
+        "• شهر محل آزمون: " + (city || "-") + "\n" +
+        "• تاریخ آزمون شهر با افسر: " + (examDate || "-") + "\n" +
+        "• چالش اصلی: " + (challenge || "-") + "\n" +
+        "• " + discountLine + "\n" +
+        "• " + amountLine + "\n" +
+        "• عکس فیش واریزی همراه پیام ارسال می‌شود."
+      );
+    }
+
+    function renderPaymentState() {
+      const badge = document.getElementById("price_badge");
+      const oldPrice = document.getElementById("old_price_text");
+      const currentPrice = document.getElementById("current_price_text");
+      const note = document.getElementById("price_note");
+      const summaryBox = document.getElementById("summary_card_box");
+      const belowOld = document.getElementById("below_old_price");
+      const belowDiscounted = document.getElementById("below_discounted_price");
+
+      if (discountApplied) {
+        badge.className = "badge-discount-active";
+        badge.textContent = "54% تخفیف";
+        oldPrice.style.display = "inline";
+        currentPrice.textContent = "۸۸۰,۰۰۰ تومان";
+        note.style.display = "none";
+
+        belowOld.classList.add("struck");
+        belowDiscounted.style.display = "inline";
+      } else {
+        badge.className = "badge-no-discount";
+        badge.textContent = "بدون تخفیف";
+        oldPrice.style.display = "none";
+        currentPrice.textContent = "۱,۹۰۰,۰۰۰ تومان";
+        note.style.display = "block";
+
+        belowOld.classList.remove("struck");
+        belowDiscounted.style.display = "none";
+      }
+
+      summaryBox.textContent = buildFormSummaryText();
+    }
+
+    function applyDiscount() {
+      const code = document.getElementById("discount_code").value.trim().toUpperCase();
+      const msg = document.getElementById("discount_msg");
+      if (code === "SHAHR880") {
+        discountApplied = true;
+        msg.style.color = "#4ade80";
+        msg.textContent = "کد تخفیف با 54% تخفیف اعمال شد؛ مبلغ قابل پرداخت: ۸۸۰,۰۰۰ تومان.";
+      } else {
+        discountApplied = false;
+        msg.style.color = "#f87171";
+        msg.textContent = "کد واردشده معتبر نیست؛ در صورت داشتن کد صحیح آن را بررسی کنید.";
+      }
+      renderPaymentState();
+    }
+
+    function showPaymentInfo() {
+      renderPaymentState();
+      const panel = document.getElementById("payment_panel");
+      const readyNote = document.getElementById("cards_ready_note");
+      panel.style.display = "flex";
+      readyNote.style.display = "block";
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function copyTextToClipboard(text, tagId) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+      const tag = document.getElementById(tagId);
+      if (tag) {
+        tag.classList.add("show");
+        clearTimeout(tag._timer);
+        tag._timer = setTimeout(() => {
+          tag.classList.remove("show");
+        }, 2000);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+
+    function copyCard(cardNum, tagId) {
+      copyTextToClipboard(cardNum, tagId);
+    }
+
+    function copyFormText() {
+      copyTextToClipboard(buildFormSummaryText(), "copy_form_tag");
     }
   </script>
 </body>
