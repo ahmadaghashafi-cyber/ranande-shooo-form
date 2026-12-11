@@ -230,13 +230,42 @@
 </head>
 <body>
   <div class="box">
-   <div style="text-align:center; margin-bottom:16px;"><img src="mockup.png" alt="پکیج آموزشی آزمون شهر راننده شو" style="width:100%; height:auto; display:block; border-radius:12px; border:1px solid #334155;" /></div>
+  <div class="box">
+    <div style="text-align:center; margin-bottom:16px; position:relative; overflow:hidden; border-radius:12px; border:1px solid #334155; animation: floatPkg 3.2s ease-in-out infinite;">
+      <img src="mockup.png" alt="پکیج آموزشی آزمون شهر راننده شو" style="width:100%; height:auto; display:block;" />
+      <div style="position:absolute; top:0; left:-75%; width:45%; height:100%; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent); transform:skewX(-20deg); animation: shinePkg 4s ease-in-out infinite; pointer-events:none;"></div>
+    </div>
+    <style>
+    @keyframes floatPkg {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes shinePkg {
+      0%, 70% { left: -75%; }
+      100% { left: 130%; }
+    }
+    </style>
+
     <div class="welcome-box">
-      <div class="welcome-title">خوش آمدید به راننده شو (@ranande_shooo)</div>
+      <div class="welcome-title" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span>خوش آمدید به راننده شو</span>
+        <span dir="ltr" style="display:inline-flex; align-items:center; gap:6px; background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.25); padding:3px 9px; border-radius:999px; font-size:13px; color:#38bdf8;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Instagram">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-label="Telegram">
+            <path d="M21.944 4.507a1.5 1.5 0 0 0-1.64-.254L3.27 11.14a1.5 1.5 0 0 0 .12 2.84l4.18 1.32 1.62 5.14a1.5 1.5 0 0 0 2.52.61l2.37-2.43 4.46 3.27a1.5 1.5 0 0 0 2.37-.92l2.57-14.1a1.5 1.5 0 0 0-.536-1.347zM9.1 14.55l8.86-5.58-6.93 7.2-.36 2.95-1.57-4.57z"></path>
+          </svg>
+          <span>@ranande_shooo</span>
+        </span>
+      </div>
       <p class="welcome-text">
         هنرجوی گرامی، خیلی خوشحالیم که همراه ما هستید. لطفاً ابتدا اطلاعات فرم زیر را با دقت تکمیل کنید و سپس روی دکمه <strong>«درخواست شماره کارت»</strong> بزنید تا اطلاعات واریز برای شما نمایش داده شود.
       </p>
     </div>
+   
 
     <div class="field">
       <label for="fullname">نام و نام خانوادگی</label>
