@@ -323,11 +323,11 @@
       background: #0f172a;
       border: 1px solid #1e293b;
       border-radius: 10px;
-      padding: 9px 13px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
     }
@@ -339,30 +339,56 @@
       color: #22c55e;
       font-weight: bold;
       font-size: 13px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .card-right-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
     .card-number {
       font-family: Consolas, monospace;
       font-size: 13.5px;
       font-weight: bold;
       color: #f8fafc;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
     .copied-tag {
       background: #16a34a;
       color: #ffffff;
       font-size: 11px;
       font-weight: bold;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      display: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .copied-tag.show {
-      display: inline-block;
+      opacity: 1;
+      visibility: visible;
+    }
+    @media (max-width: 480px) {
+      .card-row {
+        padding: 9px 10px;
+        gap: 6px;
+      }
+      .bank-name {
+        font-size: 12px;
+      }
+      .card-number {
+        font-size: 12px;
+        letter-spacing: 0;
+      }
+      .copied-tag {
+        font-size: 10.5px;
+        padding: 2px 6px;
+      }
     }
     .copy-hint-below-cards {
       font-size: 12.5px;
