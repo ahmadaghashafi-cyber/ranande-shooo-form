@@ -43,14 +43,24 @@
       box-shadow: 0 10px 26px rgba(2, 6, 23, 0.85);
       display: flex;
       justify-content: center;
+      transition: padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mockup-sticky-header.compact-mode {
+      padding-top: 8px;
+      padding-bottom: 8px;
     }
     .mockup-sticky-slot {
       width: 100%;
       max-width: 100%;
       transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .mockup-sticky-slot.reached-next {
-      max-width: 68%;
+    .mockup-sticky-header.compact-mode .mockup-sticky-slot {
+      max-width: 46%;
+    }
+    @media (max-width: 520px) {
+      .mockup-sticky-header.compact-mode .mockup-sticky-slot {
+        max-width: 50%;
+      }
     }
     .pkg-mockup-wrap {
       position: relative;
@@ -59,9 +69,11 @@
       border: 1px solid #334155;
       background: #0f172a;
       animation: floatPkg 3.2s ease-in-out infinite;
+      transition: border-radius 0.28s ease, border-color 0.28s ease;
     }
-    .mockup-sticky-slot.reached-next .pkg-mockup-wrap {
+    .mockup-sticky-header.compact-mode .pkg-mockup-wrap {
       animation: none;
+      border-radius: 10px;
       border-color: #22c55e;
     }
     .pkg-mockup-img {
@@ -594,7 +606,7 @@
       </div>
     </details>
 
-    <div class="field">
+    <div id="first_form_field" class="field">
       <label for="full_name">نام و نام خانوادگی</label>
       <input id="full_name" class="track-green" type="text" placeholder="مثلاً: سارا محمدی" />
     </div>
@@ -715,29 +727,42 @@
 
   <script>
     let discountApplied = false;
+    let isCompact = false;
+    let rafId = null;
 
     const stickyHeader = document.getElementById("mockup_sticky_header");
-    const stickySlot = document.getElementById("mockup_sticky_slot");
-    const nextBox = document.getElementById("welcome_box");
+    const firstFormField = document.getElementById("first_form_field");
 
-    function checkReachedNextBox() {
+    function evaluateCompactMode() {
+      rafId = null;
       const scrollY = window.scrollY || window.pageYOffset || 0;
-      if (scrollY <= 8) {
-        stickySlot.classList.remove("reached-next");
+      if (scrollY <= 10) {
+        isCompact = false;
+        stickyHeader.classList.remove("compact-mode");
         return;
       }
-      const headerRect = stickyHeader.getBoundingClientRect();
-      const nextRect = nextBox.getBoundingClientRect();
-      if (nextRect.top <= headerRect.bottom + 4) {
-        stickySlot.classList.add("reached-next");
-      } else {
-        stickySlot.classList.remove("reached-next");
+
+      const headerBottom = stickyHeader.getBoundingClientRect().bottom;
+      const formTop = firstFormField.getBoundingClientRect().top;
+
+      if (!isCompact && formTop <= headerBottom + 16) {
+        isCompact = true;
+        stickyHeader.classList.add("compact-mode");
+      } else if (isCompact && formTop > headerBottom + 72) {
+        isCompact = false;
+        stickyHeader.classList.remove("compact-mode");
       }
     }
 
-    window.addEventListener("scroll", checkReachedNextBox, { passive: true });
-    window.addEventListener("resize", checkReachedNextBox, { passive: true });
-    checkReachedNextBox();
+    function scheduleCompactCheck() {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(evaluateCompactMode);
+      }
+    }
+
+    window.addEventListener("scroll", scheduleCompactCheck, { passive: true });
+    window.addEventListener("resize", scheduleCompactCheck, { passive: true });
+    evaluateCompactMode();
 
     document.querySelectorAll(".track-green").forEach((el) => {
       const updateGreenState = () => {
