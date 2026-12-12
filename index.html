@@ -47,7 +47,10 @@
     .mockup-sticky-slot {
       width: 100%;
       max-width: 100%;
-      transition: max-width 0.14s ease-out;
+      transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mockup-sticky-slot.reached-next {
+      max-width: 68%;
     }
     .pkg-mockup-wrap {
       position: relative;
@@ -56,6 +59,10 @@
       border: 1px solid #334155;
       background: #0f172a;
       animation: floatPkg 3.2s ease-in-out infinite;
+    }
+    .mockup-sticky-slot.reached-next .pkg-mockup-wrap {
+      animation: none;
+      border-color: #22c55e;
     }
     .pkg-mockup-img {
       width: 100%;
@@ -549,7 +556,7 @@
 </head>
 <body>
   <div class="box">
-    <div class="mockup-sticky-header">
+    <div id="mockup_sticky_header" class="mockup-sticky-header">
       <div id="mockup_sticky_slot" class="mockup-sticky-slot">
         <div class="pkg-mockup-wrap">
           <img src="mockup.png" alt="پکیج آموزشی آزمون شهر راننده شو" class="pkg-mockup-img" />
@@ -559,7 +566,7 @@
       </div>
     </div>
 
-    <div class="welcome-box">
+    <div id="welcome_box" class="welcome-box">
       <div class="welcome-title">
         <span>خوش آمدید به راننده شو</span>
         <span dir="ltr" class="handle-badge">
@@ -709,21 +716,28 @@
   <script>
     let discountApplied = false;
 
+    const stickyHeader = document.getElementById("mockup_sticky_header");
     const stickySlot = document.getElementById("mockup_sticky_slot");
+    const nextBox = document.getElementById("welcome_box");
 
-    function updateScrollMockup() {
+    function checkReachedNextBox() {
       const scrollY = window.scrollY || window.pageYOffset || 0;
-      if (scrollY <= 15) {
-        stickySlot.style.maxWidth = "100%";
+      if (scrollY <= 8) {
+        stickySlot.classList.remove("reached-next");
         return;
       }
-      const progress = Math.min(1, (scrollY - 15) / 220);
-      const widthPercent = 100 - progress * 44;
-      stickySlot.style.maxWidth = widthPercent.toFixed(1) + "%";
+      const headerRect = stickyHeader.getBoundingClientRect();
+      const nextRect = nextBox.getBoundingClientRect();
+      if (nextRect.top <= headerRect.bottom + 4) {
+        stickySlot.classList.add("reached-next");
+      } else {
+        stickySlot.classList.remove("reached-next");
+      }
     }
 
-    window.addEventListener("scroll", updateScrollMockup, { passive: true });
-    updateScrollMockup();
+    window.addEventListener("scroll", checkReachedNextBox, { passive: true });
+    window.addEventListener("resize", checkReachedNextBox, { passive: true });
+    checkReachedNextBox();
 
     document.querySelectorAll(".track-green").forEach((el) => {
       const updateGreenState = () => {
