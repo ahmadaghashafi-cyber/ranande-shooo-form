@@ -44,11 +44,16 @@
       display: flex;
       justify-content: center;
       overflow: hidden;
+      transition: padding 0.25s ease;
+    }
+    .mockup-sticky-header.compact-mode {
+      padding-top: 8px;
+      padding-bottom: 8px;
     }
     .mockup-sticky-slot {
       width: 100%;
       max-width: 100%;
-      transition: max-width 0.35s ease;
+      transition: max-width 0.28s ease;
     }
     .mockup-sticky-header.compact-mode .mockup-sticky-slot {
       max-width: 48%;
@@ -65,7 +70,7 @@
       border: 1px solid #334155;
       background: #0f172a;
       animation: floatPkg 3.2s ease-in-out infinite;
-      transition: border-radius 0.3s ease, border-color 0.3s ease;
+      transition: border-radius 0.25s ease, border-color 0.25s ease;
     }
     .mockup-sticky-header.compact-mode .pkg-mockup-wrap {
       animation: none;
@@ -724,44 +729,22 @@
   <script>
     let discountApplied = false;
     let isCompact = false;
-    let triggerScrollY = 220;
 
     const stickyHeader = document.getElementById("mockup_sticky_header");
-    const firstFormField = document.getElementById("first_form_field");
-
-    function measureTriggerPoint() {
-      const wasCompact = isCompact;
-      if (wasCompact) {
-        stickyHeader.classList.remove("compact-mode");
-      }
-      const headerHeight = stickyHeader.offsetHeight;
-      const fieldTop = firstFormField.offsetTop;
-      triggerScrollY = Math.max(120, fieldTop - headerHeight);
-      if (wasCompact) {
-        stickyHeader.classList.add("compact-mode");
-      }
-    }
 
     function handleScroll() {
       const y = window.scrollY || window.pageYOffset || 0;
-      if (!isCompact && y >= triggerScrollY) {
+      if (!isCompact && y > 22) {
         isCompact = true;
         stickyHeader.classList.add("compact-mode");
-      } else if (isCompact && y <= Math.max(20, triggerScrollY - 120)) {
+      } else if (isCompact && y <= 4) {
         isCompact = false;
         stickyHeader.classList.remove("compact-mode");
       }
     }
 
-    window.addEventListener("load", () => {
-      measureTriggerPoint();
-      handleScroll();
-    });
-    window.addEventListener("resize", () => {
-      measureTriggerPoint();
-      handleScroll();
-    }, { passive: true });
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
     document.querySelectorAll(".track-green").forEach((el) => {
       const updateGreenState = () => {
