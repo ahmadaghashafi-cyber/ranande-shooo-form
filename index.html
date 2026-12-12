@@ -33,7 +33,7 @@
       top: 0;
       z-index: 60;
       background: #111827;
-      padding-top: 14px;
+      padding-top: 12px;
       padding-bottom: 10px;
       margin-left: -18px;
       margin-right: -18px;
@@ -43,23 +43,19 @@
       box-shadow: 0 10px 26px rgba(2, 6, 23, 0.85);
       display: flex;
       justify-content: center;
-      transition: padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .mockup-sticky-header.compact-mode {
-      padding-top: 8px;
-      padding-bottom: 8px;
+      overflow: hidden;
     }
     .mockup-sticky-slot {
       width: 100%;
       max-width: 100%;
-      transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: max-width 0.35s ease;
     }
     .mockup-sticky-header.compact-mode .mockup-sticky-slot {
-      max-width: 46%;
+      max-width: 48%;
     }
     @media (max-width: 520px) {
       .mockup-sticky-header.compact-mode .mockup-sticky-slot {
-        max-width: 50%;
+        max-width: 52%;
       }
     }
     .pkg-mockup-wrap {
@@ -69,7 +65,7 @@
       border: 1px solid #334155;
       background: #0f172a;
       animation: floatPkg 3.2s ease-in-out infinite;
-      transition: border-radius 0.28s ease, border-color 0.28s ease;
+      transition: border-radius 0.3s ease, border-color 0.3s ease;
     }
     .mockup-sticky-header.compact-mode .pkg-mockup-wrap {
       animation: none;
@@ -728,41 +724,44 @@
   <script>
     let discountApplied = false;
     let isCompact = false;
-    let rafId = null;
+    let triggerScrollY = 220;
 
     const stickyHeader = document.getElementById("mockup_sticky_header");
     const firstFormField = document.getElementById("first_form_field");
 
-    function evaluateCompactMode() {
-      rafId = null;
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      if (scrollY <= 10) {
-        isCompact = false;
+    function measureTriggerPoint() {
+      const wasCompact = isCompact;
+      if (wasCompact) {
         stickyHeader.classList.remove("compact-mode");
-        return;
       }
+      const headerHeight = stickyHeader.offsetHeight;
+      const fieldTop = firstFormField.offsetTop;
+      triggerScrollY = Math.max(120, fieldTop - headerHeight);
+      if (wasCompact) {
+        stickyHeader.classList.add("compact-mode");
+      }
+    }
 
-      const headerBottom = stickyHeader.getBoundingClientRect().bottom;
-      const formTop = firstFormField.getBoundingClientRect().top;
-
-      if (!isCompact && formTop <= headerBottom + 16) {
+    function handleScroll() {
+      const y = window.scrollY || window.pageYOffset || 0;
+      if (!isCompact && y >= triggerScrollY) {
         isCompact = true;
         stickyHeader.classList.add("compact-mode");
-      } else if (isCompact && formTop > headerBottom + 72) {
+      } else if (isCompact && y <= Math.max(20, triggerScrollY - 120)) {
         isCompact = false;
         stickyHeader.classList.remove("compact-mode");
       }
     }
 
-    function scheduleCompactCheck() {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(evaluateCompactMode);
-      }
-    }
-
-    window.addEventListener("scroll", scheduleCompactCheck, { passive: true });
-    window.addEventListener("resize", scheduleCompactCheck, { passive: true });
-    evaluateCompactMode();
+    window.addEventListener("load", () => {
+      measureTriggerPoint();
+      handleScroll();
+    });
+    window.addEventListener("resize", () => {
+      measureTriggerPoint();
+      handleScroll();
+    }, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     document.querySelectorAll(".track-green").forEach((el) => {
       const updateGreenState = () => {
