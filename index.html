@@ -8,6 +8,9 @@
     * {
       box-sizing: border-box;
     }
+    html {
+      overflow-anchor: none;
+    }
     body {
       margin: 0;
       padding: 0 14px 24px;
@@ -723,16 +726,24 @@
   <script>
     let discountApplied = false;
     let isCompact = false;
+    let lockUntil = 0;
 
     const stickyHeader = document.getElementById("mockup_sticky_header");
 
     function handleScroll() {
+      const now = Date.now();
+      if (now < lockUntil) {
+        return;
+      }
+
       const y = window.scrollY || window.pageYOffset || 0;
-      if (!isCompact && y > 35) {
+      if (!isCompact && y > 170) {
         isCompact = true;
+        lockUntil = now + 380;
         stickyHeader.classList.add("compact-mode");
-      } else if (isCompact && y < 4) {
+      } else if (isCompact && y < 12) {
         isCompact = false;
+        lockUntil = now + 380;
         stickyHeader.classList.remove("compact-mode");
       }
     }
