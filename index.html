@@ -28,18 +28,35 @@
       flex-direction: column;
       gap: 16px;
     }
+    .mockup-sticky-slot {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      transition: max-width 0.16s ease-out;
+      margin: 0 auto;
+      width: 100%;
+    }
     .pkg-mockup-wrap {
       position: relative;
       overflow: hidden;
       border-radius: 12px;
       border: 1px solid #334155;
       background: #0f172a;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       animation: floatPkg 3.2s ease-in-out infinite;
+      transition: border-radius 0.18s ease-out, box-shadow 0.18s ease-out, border-color 0.18s ease-out;
+      cursor: pointer;
+    }
+    .pkg-mockup-wrap.scrolled-compact {
+      border-color: #22c55e;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.75);
     }
     .pkg-mockup-img {
       width: 100%;
       height: auto;
       display: block;
+      transition: transform 0.18s ease-out;
+      transform-origin: top center;
     }
     .title-glow-spot {
       position: absolute;
@@ -514,10 +531,12 @@
 </head>
 <body>
   <div class="box">
-    <div class="pkg-mockup-wrap">
-      <img src="mockup.png" alt="پکیج آموزشی آزمون شهر راننده شو" class="pkg-mockup-img" />
-      <div class="title-glow-spot"></div>
-      <div class="diag-sweep-shine"></div>
+    <div id="mockup_sticky_slot" class="mockup-sticky-slot">
+      <div id="pkg_mockup_wrap" class="pkg-mockup-wrap" title="برای تغییر سایز کلیک کنید">
+        <img src="mockup.png" alt="پکیج آموزشی آزمون شهر راننده شو" class="pkg-mockup-img" />
+        <div class="title-glow-spot"></div>
+        <div class="diag-sweep-shine"></div>
+      </div>
     </div>
 
     <div class="welcome-box">
@@ -570,7 +589,7 @@
 
     <div class="field">
       <label for="city">محل آزمون شهر</label>
-      <input id="city" class="track-green" type="text" placeholder="مثلاً: مشهد، اصفهان، شیراز و ..." />
+      <input id="city" class="track-green" type="text" placeholder="مثلاً: تهران، مشهد، اصفهان، شیراز و ..." />
     </div>
 
     <div class="field">
@@ -669,6 +688,39 @@
 
   <script>
     let discountApplied = false;
+    let manualExpanded = false;
+
+    const stickySlot = document.getElementById("mockup_sticky_slot");
+    const mockupWrap = document.getElementById("pkg_mockup_wrap");
+
+    function updateScrollMockup() {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      if (scrollY <= 12) {
+        manualExpanded = false;
+      }
+
+      if (manualExpanded || scrollY <= 20) {
+        stickySlot.style.maxWidth = "100%";
+        mockupWrap.classList.remove("scrolled-compact");
+        return;
+      }
+
+      const progress = Math.min(1, (scrollY - 20) / 220);
+      const widthPercent = 100 - progress * 42;
+      stickySlot.style.maxWidth = widthPercent.toFixed(1) + "%";
+      mockupWrap.classList.add("scrolled-compact");
+    }
+
+    mockupWrap.addEventListener("click", () => {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      if (scrollY > 20) {
+        manualExpanded = !manualExpanded;
+        updateScrollMockup();
+      }
+    });
+
+    window.addEventListener("scroll", updateScrollMockup, { passive: true });
+    updateScrollMockup();
 
     document.querySelectorAll(".track-green").forEach((el) => {
       const updateGreenState = () => {
