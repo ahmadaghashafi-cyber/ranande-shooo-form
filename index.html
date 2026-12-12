@@ -33,24 +33,34 @@
       top: 0;
       z-index: 60;
       background: #111827;
-      padding-top: 10px;
-      padding-bottom: 10px;
+      padding: 12px 18px 10px;
       margin-left: -18px;
       margin-right: -18px;
-      padding-left: 18px;
-      padding-right: 18px;
       border-bottom: 1px solid rgba(51, 65, 85, 0.75);
       box-shadow: 0 10px 26px rgba(2, 6, 23, 0.85);
       display: flex;
       justify-content: center;
       align-items: center;
       overflow: hidden;
+      transition: padding 0.25s ease;
+    }
+    .mockup-sticky-header.compact-mode {
+      padding: 6px 18px;
     }
     .mockup-sticky-slot {
       width: 100%;
       max-width: 100%;
       display: flex;
       justify-content: center;
+      transition: max-width 0.25s ease;
+    }
+    .mockup-sticky-header.compact-mode .mockup-sticky-slot {
+      max-width: 46%;
+    }
+    @media (max-width: 520px) {
+      .mockup-sticky-header.compact-mode .mockup-sticky-slot {
+        max-width: 52%;
+      }
     }
     .pkg-mockup-wrap {
       position: relative;
@@ -59,19 +69,11 @@
       border-radius: 12px;
       border: 1px solid #334155;
       background: #0f172a;
-      transform-origin: top center;
-      transform: scale(1);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-      will-change: transform;
+      transition: border-radius 0.25s ease, border-color 0.25s ease;
     }
     .mockup-sticky-header.compact-mode .pkg-mockup-wrap {
-      transform: scale(0.56);
+      border-radius: 10px;
       border-color: #22c55e;
-    }
-    @media (max-width: 520px) {
-      .mockup-sticky-header.compact-mode .pkg-mockup-wrap {
-        transform: scale(0.62);
-      }
     }
     .pkg-mockup-img {
       width: 100%;
@@ -726,10 +728,10 @@
 
     function handleScroll() {
       const y = window.scrollY || window.pageYOffset || 0;
-      if (!isCompact && y > 24) {
+      if (!isCompact && y > 35) {
         isCompact = true;
         stickyHeader.classList.add("compact-mode");
-      } else if (isCompact && y < 6) {
+      } else if (isCompact && y < 4) {
         isCompact = false;
         stickyHeader.classList.remove("compact-mode");
       }
